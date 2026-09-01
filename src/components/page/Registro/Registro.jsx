@@ -7,7 +7,7 @@ export function Registro(){
     let nombre="Formualrio de registro"
 
     const [datosFormulario,setDatosFormulario]=useState({
-        nombre:"",
+        nombres:"",
         correo:"",
         contraseña:"",
         rol:""
@@ -32,7 +32,7 @@ export function Registro(){
 
         setErrores({
             ...errores,
-            [nombreError]:validarCampo(nombreCaja,valorCaja)
+            [nombreCaja]:validarCampo(nombreCaja,valorCaja)
         })
 
     }
@@ -63,6 +63,30 @@ export function Registro(){
         }
     }
 
+    function validarFormulario(datos){
+        let nuevosErrores={}
+        Object.keys(datos).forEach(function(nombreCaja){
+            let mensaje=validarCampo(nombreCaja,datos[nombreCaja])
+            if(mensaje!=""){
+                nuevosErrores[nombreCaja]=mensaje
+            }
+        })
+        return nuevosErrores
+
+    }
+
+    function manejarEnvio(evento){
+        evento.preventDefault()
+        let nuevosErrores=validarFormulario(datosFormulario)
+        setErrores(nuevosErrores)
+
+        if(Object.keys(nuevosErrores).length>0){
+            console.log("formulario invalido",nuevosErrores)
+        }
+    }
+     
+
+    
     return(
 
         <>
@@ -86,7 +110,10 @@ export function Registro(){
                             </p>
                         </div>
 
-                        <form className="bg-white border-0 rounded-4 p-4 p-md-5 shadow">
+                        <form 
+                            className="bg-white border-0 rounded-4 p-4 p-md-5 shadow"
+                            onSubmit={manejarEnvio}
+                        >
 
                             <div className="mb-3">
                                 <label className="form-label fw-semibold">

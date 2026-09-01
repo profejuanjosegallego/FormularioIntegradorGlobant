@@ -1,4 +1,14 @@
+import {useNavigate} from 'react-router-dom'
+
+
 export function Home() {
+
+    const navegar=useNavigate()
+
+    function irAlRegistro(){
+        navegar("/registro")
+    }
+
     return (
         <>
             {/* Hero */}
@@ -26,7 +36,10 @@ export function Home() {
                                     Iniciar Sesion
                                 </button>
 
-                                <button className="btn btn-outline-secondary btn-lg">
+                                <button 
+                                    className="btn btn-outline-secondary btn-lg"
+                                    onClick={irAlRegistro}
+                                >
                                     Registrarme
                                 </button>
                             </div>
